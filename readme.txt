@@ -61,6 +61,7 @@ No, the plugin is fully compatible with native WordPress login flows and integra
 
 = 1.2.4 =
 * Added: Compatibility with Elementor 4.3.5
+* Added: Admin Notice
 
 = 1.2.3 =
 * Updated: Package Update
