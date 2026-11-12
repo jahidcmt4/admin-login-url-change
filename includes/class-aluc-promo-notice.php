@@ -1,6 +1,6 @@
 <?php
 /**
- * Seasonal promo notice (Early Black Friday).
+ * Seasonal promo notice (Black Friday).
  *
  * - Shown only to admins on the free version (hidden when Pro is active).
  * - Admin notice on the Dashboard screen, with "Remind me later" (snooze)
@@ -16,12 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class ALUC_Promo_Notice {
 
     /* ---------- Campaign config: edit these for each campaign ---------- */
-    const CAMPAIGN          = 'earlybf2026';
-    const START             = '2026-11-01 00:00:00 UTC';
-    const END               = '2026-11-14 23:59:59 UTC';
-    const LAST_CHANCE_FROM  = '2026-11-12 00:00:00 UTC'; // snoozed users see it once more from here
-    const COUPON            = 'EARLYBF40';
-    const DISCOUNT          = 40;
+    const CAMPAIGN          = 'bf2026';
+    const START             = '2026-11-12 00:00:00 UTC';
+    const END               = '2026-12-15 23:59:59 UTC';
+    const LAST_CHANCE_FROM  = '2026-12-12 00:00:00 UTC'; // snoozed users see it once more from here
+    const COUPON            = 'BFDEAL';
+    const DISCOUNT          = 45;
     const SNOOZE_DAYS       = 7;
     const MIN_INSTALL_DAYS  = 3;
     /* ------------------------------------------------------------------- */
@@ -180,15 +180,6 @@ class ALUC_Promo_Notice {
         <?php
     }
 
-    private function days_left_text() {
-        $days = (int) ceil( ( strtotime( self::END ) - time() ) / DAY_IN_SECONDS );
-        if ( $days > 1 ) {
-            /* translators: %d: number of days */
-            return sprintf( __( 'Ends in %d days', 'admin-login-url-change' ), $days );
-        }
-        return $days === 1 ? __( 'Ends tomorrow', 'admin-login-url-change' ) : __( 'Ends today', 'admin-login-url-change' );
-    }
-
     private function is_last_chance() {
         return time() >= strtotime( self::LAST_CHANCE_FROM );
     }
@@ -207,8 +198,8 @@ class ALUC_Promo_Notice {
             return;
         }
         $eyebrow = $this->is_last_chance()
-            ? __( 'Last chance · Early Black Friday', 'admin-login-url-change' )
-            : __( 'Early Black Friday Deal', 'admin-login-url-change' );
+            ? __( 'Last chance · Black Friday Deal', 'admin-login-url-change' )
+            : __( 'Black Friday Deal', 'admin-login-url-change' );
         ?>
         <div class="notice aluc-promo-notice" id="aluc-promo-notice">
             <button type="button" class="aluc-promo-close" data-type="snooze" aria-label="<?php esc_attr_e( 'Remind me later', 'admin-login-url-change' ); ?>">&times;</button>
@@ -219,7 +210,7 @@ class ALUC_Promo_Notice {
             </div>
 
             <div class="aluc-promo-body">
-                <p class="aluc-promo-eyebrow"><?php echo esc_html( $eyebrow ); ?> · <span><?php echo esc_html( $this->days_left_text() ); ?></span></p>
+                <p class="aluc-promo-eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
                 <h3 class="aluc-promo-title">
                     <?php
                     /* translators: %d: discount percentage */
@@ -256,8 +247,8 @@ class ALUC_Promo_Notice {
                 <span class="aluc-promo-badge-off"><?php esc_html_e( 'OFF', 'admin-login-url-change' ); ?></span>
             </div>
             <div class="aluc-promo-body">
-                <p class="aluc-promo-eyebrow"><?php esc_html_e( 'Early Black Friday Deal', 'admin-login-url-change' ); ?> · <span><?php echo esc_html( $this->days_left_text() ); ?></span></p>
-                <h3 class="aluc-promo-title"><?php esc_html_e( 'Unlock every Pro security feature before Black Friday', 'admin-login-url-change' ); ?></h3>
+                <p class="aluc-promo-eyebrow"><?php esc_html_e( 'Black Friday Deal', 'admin-login-url-change' ); ?></p>
+                <h3 class="aluc-promo-title"><?php esc_html_e( 'Unlock every Pro security feature this Black Friday', 'admin-login-url-change' ); ?></h3>
                 <p class="aluc-promo-features"><?php esc_html_e( 'Limit login attempts, block IPs & countries, add 2FA, share one-click temporary login links, and keep a full audit log.', 'admin-login-url-change' ); ?></p>
                 <?php $this->render_howto(); ?>
             </div>
